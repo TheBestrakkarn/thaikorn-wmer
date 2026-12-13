@@ -37,12 +37,16 @@ N/A
 
 read example/config.lua. It should give you a basic idea of how configuring swindle works. 
 
-> note: it's best to copy /etc/swindle/config.lua into XDG_HOME_DIR/.config/swindle/ before you attempt to 
-start swindle because it (swindle) won't start without it
+> note: it's best to copy /etc/thaikorn/config.lua into XDG_HOME_DIR/.config/thaikorn/ before you attempt to 
+start thaikorn because it (thaikorn) won't start without it
 
 ## Checklist
 
 > No checklist bcs i like minimal 555, I'm actually Thai people btw.
+
+## nvm just boring and writing
+
+> idk why i use google pixel 10 pro but i like it. I like Gentoo linux but Chimera linux is good too and i main Chimera now bcs Gentoo is uyiqtfr6134tr836gtf673qg^$%@!E#Etrfyrtw 
 
 ## License
 
