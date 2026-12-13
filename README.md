@@ -3,13 +3,13 @@
 > "I like what i like" - Hathaikorn, 2026  
 > "README is like swindle wm bcs it based on swindle"
 
-Thaikorn is a fork of [dwl](https://codeberg.org) and [swindle](https://github.com) that was designed from the start with one goal: to make it feel like the poor man's Hyprland. It has the following:
+Thaikorn is a fork of [dwl](https://codeberg.org/dwl/dwl) and [swindle](https://github.com/darealtanya/swindle) that was designed from the start with one goal: to make it feel like the poor man's Hyprland. It has the following:
 
 * NO vfx
 * Uses Swindle WM documentation
 * Only 1 tiling layout (dwindle)
 
-> Actually took some parts of [MangoWM](https://github.com) (the `ext-workspaces` implementation).
+> Actually took some parts of [MangoWM](https://github.com/mangowm/mango) (the `ext-workspaces` implementation).
 
 ## Dependencies
 
@@ -30,7 +30,7 @@ Then run `make` followed by `doas make install` (installs to `/usr/local/bin/` b
 
 ## Things that are good to have
 
-* [alacritty](https://github.com)
+* [alacritty](https://github.com/alacritty/alacritty)
 
 ## Known Issues
 
