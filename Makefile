@@ -14,12 +14,12 @@ PROTOCOLS = `$(PKG_CONFIG) --variable=pkgdatadir wayland-protocols`
 SMSG_CFLAGS = `$(PKG_CONFIG) --cflags wayland-client` -Wall -Wextra -Wno-unused-parameter
 SMSG_LDLIBS = `$(PKG_CONFIG) --libs wayland-client`
 
-all: swindle smsg/smsg
+all: thaikorn smsg/smsg
 
-swindle: src/dwl.o src/util.o parser/parser.o dwl-ipc-unstable-v2-protocol.o src/wlr_ext_workspace_v1.o ext-workspace-v1-protocol.o
+thaikorn: src/dwl.o src/util.o parser/parser.o dwl-ipc-unstable-v2-protocol.o src/wlr_ext_workspace_v1.o ext-workspace-v1-protocol.o
 	$(CC) $^ $(DWLCFLAGS) $(LDFLAGS) $(LDLIBS) -o $@
 
-src/dwl.o: src/swindle.c include/client.h config.h include/dwl-ipc.h dwl-ipc-unstable-v2-protocol.h \
+src/dwl.o: src/thaikorn.c include/client.h config.h include/dwl-ipc.h dwl-ipc-unstable-v2-protocol.h \
 	include/ext-workspace.h src/wlr_ext_workspace_v1.h ext-workspace-v1-protocol.h \
 	cursor-shape-v1-protocol.h pointer-constraints-unstable-v1-protocol.h \
 	wlr-layer-shell-unstable-v1-protocol.h \
@@ -78,21 +78,21 @@ ext-workspace-v1-protocol.c:
 	$(SCANNER) private-code protocols/ext-workspace-v1.xml $@
 
 clean:
-	rm -f swindle smsg/smsg src/*.o parser/*.o smsg/*.o smsg/*-protocol.h smsg/*-protocol.c *.o *-protocol.h *-protocol.c
+	rm -f thaikorn smsg/smsg src/*.o parser/*.o smsg/*.o smsg/*-protocol.h smsg/*-protocol.c *.o *-protocol.h *-protocol.c
 
-install: swindle smsg/smsg
+install: thaikorn smsg/smsg
 	mkdir -p $(DESTDIR)$(PREFIX)/bin
-	cp -f swindle $(DESTDIR)$(PREFIX)/bin
-	chmod 755 $(DESTDIR)$(PREFIX)/bin/swindle
+	cp -f thaikorn $(DESTDIR)$(PREFIX)/bin
+	chmod 755 $(DESTDIR)$(PREFIX)/bin/thaikorn
 	cp -f smsg/smsg $(DESTDIR)$(PREFIX)/bin
 	chmod 755 $(DESTDIR)$(PREFIX)/bin/smsg
-	mkdir -p $(DESTDIR)/etc/swindle
-	cp -r example/* $(DESTDIR)/etc/swindle
+	mkdir -p $(DESTDIR)/etc/thaikorn
+	cp -r example/* $(DESTDIR)/etc/thaikorn
 
 uninstall:
-	rm -f $(DESTDIR)$(PREFIX)/bin/swindle
+	rm -f $(DESTDIR)$(PREFIX)/bin/thaikorn
 	rm -f $(DESTDIR)$(PREFIX)/bin/smsg
-	rm -rf $(DESTDIR)/etc/swindle
+	rm -rf $(DESTDIR)/etc/thaikorn
 
 .SUFFIXES: .c .o
 .c.o:

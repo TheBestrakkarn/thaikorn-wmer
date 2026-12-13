@@ -1,6 +1,6 @@
 /* Here be a small dragon.
  * Not as large as the monster 
- * in src/swindle.c
+ * in src/thaikorn.c
  * but you get the idea */
 
 #include "parser.h"
@@ -28,7 +28,7 @@
 #include <wlr/types/wlr_keyboard.h>
 #include <libinput.h>
 
-/* Forward declarations from src/swindle.c  */
+/* Forward declarations from src/thaikorn.c  */
 extern struct wl_list mons;   
 extern struct wl_list clients; 
 void arrange(void *m);       
@@ -49,7 +49,7 @@ typedef struct {
 static void
 lua_log_error(lua_State *L, const char *context)
 {
-	fprintf(stderr, "swindle config [%s]: %s\n",
+	fprintf(stderr, "thaikorn config [%s]: %s\n",
 	        context, lua_tostring(L, -1));
 	lua_pop(L, 1);
 }
@@ -130,7 +130,7 @@ parse_modifier(const char *name)
 	if (!strcmp(name, "mod2"))  return WLR_MODIFIER_MOD2;
 	if (!strcmp(name, "mod3"))  return WLR_MODIFIER_MOD3;
 	if (!strcmp(name, "mod5"))  return WLR_MODIFIER_MOD5;
-	fprintf(stderr, "swindle config: unknown modifier '%s', ignoring\n", name);
+	fprintf(stderr, "thaikorn config: unknown modifier '%s', ignoring\n", name);
 	return 0;
 }
 
@@ -141,7 +141,7 @@ parse_appearance(lua_State *L, CfgAppearance *a)
 {
 	lua_getglobal(L, "appearance");
 	if (!lua_istable(L, -1)) {
-		fprintf(stderr, "swindle config: 'appearance' table missing' \n");
+		fprintf(stderr, "thaikorn config: 'appearance' table missing' \n");
 		lua_pop(L, 1);
 		/* defaults */
 		a->inner_border_px = 1;
@@ -191,7 +191,7 @@ parse_input(lua_State *L, CfgInput *inp)
 {
 	lua_getglobal(L, "input");
 	if (!lua_istable(L, -1)) {
-		fprintf(stderr, "swindle config: 'input' table missing, "
+		fprintf(stderr, "thaikorn config: 'input' table missing, "
 		        "using defaults. You'll feel the repeat delay.\n");
 		lua_pop(L, 1);
 		inp->repeat_rate  = 50;
@@ -353,7 +353,7 @@ parse_keybinds(lua_State *L, Config *cfg)
 		lua_get_string(L, "key", keyname, sizeof(keyname));
 		kb->key = xkb_keysym_from_name(keyname, XKB_KEYSYM_CASE_INSENSITIVE);
 		if (kb->key == XKB_KEY_NoSymbol) {
-			fprintf(stderr, "swindle config: unknown key '%s', skipping bind\n",
+			fprintf(stderr, "thaikorn config: unknown key '%s', skipping bind\n",
 			        keyname);
 			lua_pop(L, 1); /* keybind entry table */
 			continue;
@@ -478,11 +478,11 @@ config_get_path(char *buf, size_t bufsz)
 {
 	const char *xdg = getenv("XDG_CONFIG_HOME");
 	if (xdg && *xdg)
-		snprintf(buf, bufsz, "%s/swindle/config.lua", xdg);
+		snprintf(buf, bufsz, "%s/thaikorn/config.lua", xdg);
 	else {
 		const char *home = getenv("HOME");
 		if (!home) home = "/root"; /* you're probably root, aren't you */
-		snprintf(buf, bufsz, "%s/.config/swindle/config.lua", home);
+		snprintf(buf, bufsz, "%s/.config/thaikorn/config.lua", home);
 	}
 	return buf;
 }
@@ -494,7 +494,7 @@ config_load(const char *path, Config *cfg)
 
 	lua_State *L = luaL_newstate();
 	if (!L) {
-		fprintf(stderr, "swindle config: failed to create Lua state. "
+		fprintf(stderr, "thaikorn config: failed to create Lua state. "
 		        "Truly rock bottom.\n");
 		return -1;
 	}
@@ -568,7 +568,7 @@ config_autostart_run(const Config *cfg)
 
 	pid_t pid = fork();
 	if (pid < 0) {
-		perror("swindle autostart: fork");
+		perror("thaikorn autostart: fork");
 		return;
 	}
 	if (pid != 0)
@@ -585,13 +585,13 @@ config_autostart_run(const Config *cfg)
 
 		pid_t cpid = fork();
 		if (cpid < 0) {
-			fprintf(stderr, "swindle autostart: fork for '%s': %s\n",
+			fprintf(stderr, "thaikorn autostart: fork for '%s': %s\n",
 			        cmd, strerror(errno));
 			continue;
 		}
 		if (cpid == 0) {
 			execl("/bin/sh", "sh", "-c", cmd, NULL);
-			fprintf(stderr, "swindle autostart: exec '%s': %s\n",
+			fprintf(stderr, "thaikorn autostart: exec '%s': %s\n",
 			        cmd, strerror(errno));
 			_exit(1);
 		}
@@ -610,7 +610,7 @@ config_autostart_run(const Config *cfg)
 			if (r == cpid) {
 				done = 1;
 				if (WIFEXITED(status) && WEXITSTATUS(status) != 0)
-					fprintf(stderr, "swindle autostart: '%s' exited with status %d\n",
+					fprintf(stderr, "thaikorn autostart: '%s' exited with status %d\n",
 					        cmd, WEXITSTATUS(status));
 			} else {
 				clock_gettime(CLOCK_MONOTONIC, &now);
@@ -639,7 +639,7 @@ watch_dispatch(int fd, uint32_t mask, void *data)
 	ssize_t len = read(fd, buf, sizeof(buf));
 	if (len < 0) {
 		if (errno != EAGAIN)
-			perror("swindle config: inotify read");
+			perror("thaikorn config: inotify read");
 		return 0;
 	}
 
@@ -648,11 +648,11 @@ watch_dispatch(int fd, uint32_t mask, void *data)
 	if (!fresh) return 0;
 
 	if (config_load(ws->path, fresh) == 0) {
-		fprintf(stderr, "swindle config: reloaded '%s'\n", ws->path);
+		fprintf(stderr, "thaikorn config: reloaded '%s'\n", ws->path);
 		if (ws->cb)
 			ws->cb(fresh, ws->userdata);
 	} else {
-		fprintf(stderr, "swindle config: reload failed, keeping old config. "
+		fprintf(stderr, "thaikorn config: reload failed, keeping old config. "
 		        "Story of my life.\n");
 	}
 
@@ -679,7 +679,7 @@ config_watch_start(struct wl_event_loop *loop, const char *path,
 
 	ws->inotify_fd = inotify_init1(IN_NONBLOCK | IN_CLOEXEC);
 	if (ws->inotify_fd < 0) {
-		perror("swindle config: inotify_init1");
+		perror("thaikorn config: inotify_init1");
 		free(ws);
 		return NULL;
 	}
@@ -687,7 +687,7 @@ config_watch_start(struct wl_event_loop *loop, const char *path,
 	ws->watch_fd = inotify_add_watch(ws->inotify_fd, path,
 	                                  IN_CLOSE_WRITE | IN_MOVED_TO | IN_CREATE);
 	if (ws->watch_fd < 0) {
-		perror("swindle config: inotify_add_watch");
+		perror("thaikorn config: inotify_add_watch");
 		close(ws->inotify_fd);
 		free(ws);
 		return NULL;
@@ -704,7 +704,7 @@ config_watch_start(struct wl_event_loop *loop, const char *path,
 	);
 
 	if (!src) {
-		fprintf(stderr, "swindle config: failed to add inotify to event loop. "
+		fprintf(stderr, "thaikorn config: failed to add inotify to event loop. "
 		        "Classic.\n");
 		close(ws->inotify_fd);
 		free(ws);
@@ -712,7 +712,7 @@ config_watch_start(struct wl_event_loop *loop, const char *path,
 	}
 
 	ws->event_src = src;
-	fprintf(stderr, "swindle config: watching '%s'\n", path);
+	fprintf(stderr, "thaikorn config: watching '%s'\n", path);
 	return (struct wl_event_source *)ws;
 }
 

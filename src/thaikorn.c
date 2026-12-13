@@ -765,7 +765,7 @@ void
 chvt(const Arg *arg)
 {
 	if (!session) {
-		fprintf(stderr, "swindle: chvt: no session (not running on DRM)\n");
+		fprintf(stderr, "thaikorn: chvt: no session (not running on DRM)\n");
 		return;
 	}
 	wlr_session_change_vt(session, arg->ui);
@@ -1844,7 +1844,7 @@ dispatch_action(const char *action, const char (*args)[CFG_MAX_STRLEN], int narg
 		return;
 	}
 
-	fprintf(stderr, "swindle: unknown action '%s'\n", action);
+	fprintf(stderr, "thaikorn: unknown action '%s'\n", action);
 }
 
 int
@@ -2087,7 +2087,7 @@ maximizenotify(struct wl_listener *listener, void *data)
 {
 	/* This event is raised when a client would like to maximize itself,
 	 * typically because the user clicked on the maximize button on
-	 * client-side decorations. swindle doesn't support maximization, but
+	 * client-side decorations. thaikorn doesn't support maximization, but
 	 * to conform to xdg-shell protocol we still must send a configure.
 	 * Since xdg-shell protocol v5 we should ignore request of unsupported
 	 * capabilities, just schedule a empty configure when the client uses <5
@@ -2599,7 +2599,7 @@ run(char *startup_cmd)
 	}
 
 	/* Mark stdout as non-blocking as to avoid the startup script
-	 * causing swindle to freeze when a user neither closes stdin
+	 * causing thaikorn to freeze when a user neither closes stdin
 	 * nor consumes standard input in their startup script */
 
 	if (fd_set_nonblock(STDOUT_FILENO) < 0)
@@ -4009,7 +4009,7 @@ xwaylandready(struct wl_listener *listener, void *data)
 	/* assign the one and only seat */
 	wlr_xwayland_set_seat(xwayland, seat);
 
-	/* Set the default XWayland cursor to match the rest of swindle. */
+	/* Set the default XWayland cursor to match the rest of thaikorn. */
 	if ((xcursor = wlr_xcursor_manager_get_xcursor(cursor_mgr, "default", 1))) {
 		image = xcursor->images[0];
 		wlr_xwayland_set_cursor(xwayland,
@@ -4049,7 +4049,7 @@ main(int argc, char *argv[])
 			cfg.log_level = WLR_DEBUG; /* override before setup() */
 			break;
 		case 'v':
-			die("swindle " VERSION);
+			die("thaikorn " VERSION);
 		default:
 			goto usage;
 		}
