@@ -1,33 +1,36 @@
 ## Thaikorn
 
-> "I like what i like" -Hathaikorn, 2026
+> "I like what i like" - Hathaikorn, 2026  
 > "README is like swindle wm bcs it based on swindle"
 
-
-Thaikorn is a fork of [dwl](https://codeberg.org/dwl/dwl) and [swindle](https://github.com/darealtanya/swindle) that was designed from the start with one goal: to make it feel like the poor man's Hyprland. It has the following:
+Thaikorn is a fork of [dwl](https://codeberg.org) and [swindle](https://github.com) that was designed from the start with one goal: to make it feel like the poor man's Hyprland. It has the following:
 
 * NO vfx
-* Use Swindle wm documentation
-* only 1 tiling layout (dwindle)
- 
-> Actually took some parts of [MangoWM](https://github.com/mangowm/mango) (the ext-workspaces implementation).
+* Uses Swindle WM documentation
+* Only 1 tiling layout (dwindle)
+
+> Actually took some parts of [MangoWM](https://github.com) (the `ext-workspaces` implementation).
 
 ## Dependencies
 
-* libinput
-* wayland
-* wlroots-0.20 (compiled with the libinput backend)
-* xkbcommon
-* wayland-protocols (compile-time only)
-* pkg-config (compile-time only)
+* `libinput`
+* `wayland`
+* `wlroots-0.20` (compiled with the libinput backend)
+* `xkbcommon`
+* `lua` (5.4)
+* `wayland-protocols` (compile-time only)
+* `pkg-config` (compile-time only)
 
-Install these (and their `-devel` versions if your distro has separate
-development packages) and run `make` followed by `doas/sudo make install`, if you wish to install it (installs to /usr/local/bin/ by default). 
+On **Chimera Linux**, install the build dependencies with:
+```sh
+doas apk add clang lld pkgconf wayland-devel wayland-protocols wlroots0.20-devel libxkbcommon-devel libinput-devel lua5.4-devel pixman-devel seatd-devel
+```
+
+Then run `make` followed by `doas make install` (installs to `/usr/local/bin/` by default).
 
 ## Things that are good to have
 
-* [alacritty](https://github.com/alacritty/alacritty/tree/master)
-
+* [alacritty](https://github.com)
 
 ## Known Issues
 
@@ -35,10 +38,9 @@ N/A
 
 ## Configuration
 
-read example/config.lua. It should give you a basic idea of how configuring swindle works. 
+Read `example/config.lua`. It gives you a basic idea of how configuring Thaikorn/Swindle works.
 
-> note: it's best to copy /etc/thaikorn/config.lua into XDG_HOME_DIR/.config/thaikorn/ before you attempt to 
-start thaikorn because it (thaikorn) won't start without it
+> **Note:** Copy `/etc/thaikorn/config.lua` (or `example/config.lua`) into `~/.config/thaikorn/config.lua` before starting Thaikorn, because it won't start without it.
 
 ## Checklist
 
@@ -50,4 +52,4 @@ start thaikorn because it (thaikorn) won't start without it
 
 ## License
 
-GPL-v3, probably
+GPL-v3 (inherited from `dwl` and `swindle`—see `LICENSE`).
