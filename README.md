@@ -45,6 +45,7 @@ Read `example/config.lua`. It gives you a basic idea of how configuring Thaikorn
 ## Checklist
 
 > No checklist bcs i like minimal 555, I'm actually Thai people btw.
+
 [_] infinity desktop in future?
 
 ## nvm just boring and writing
