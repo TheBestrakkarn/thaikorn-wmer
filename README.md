@@ -1,13 +1,13 @@
 ## Thaikorn
 
 > "I like what i like" -Hathaikorn, 2026
+> "README is like swindle wm bcs it based on swindle"
 
 
 Thaikorn is a fork of [dwl](https://codeberg.org/dwl/dwl) and [swindle](https://github.com/darealtanya/swindle) that was designed from the start with one goal: to make it feel like the poor man's Hyprland. It has the following:
 
 * NO vfx
 * Use Swindle wm documentation
-* ZERO good original code
 * only 1 tiling layout (dwindle)
  
 > Actually took some parts of [MangoWM](https://github.com/mangowm/mango) (the ext-workspaces implementation).
@@ -42,14 +42,7 @@ start swindle because it (swindle) won't start without it
 
 ## Checklist
 
-> No checklist bcs i like minimal 555, I am Thai people btw.
-
-#- [ ] separate the trackpad scroll from the mousee scroll 
-#- [ ] Add ability to change your keymap
-#- [ ] Add animations via [scenefx](https://github.com/wlrfx/scenefx) when 0.5 drops (in another branch)
-#- [ ] Add the ability for the compositor to read a custom path for configs
-#- [ ] Add /etc/swindle/config.lua as a fallback path if $HOME/.config/swindle/config.lua is not found 
-
+> No checklist bcs i like minimal 555, I'm actually Thai people btw.
 
 ## License
 
