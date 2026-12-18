@@ -50,7 +50,7 @@ Read `example/config.lua`. It gives you a basic idea of how configuring Thaikorn
 
 ## nvm just boring and writing
 
-> idk why i use google pixel 10 pro but i like it. I like Gentoo linux but Chimera linux is good too and i main Chimera now bcs Gentoo is uyiqtfr6134tr836gtf673qg^$%@!E#Etrfyrtw 
+> idk why i use google pixel 10 pro but i like it. I like Gentoo linux but Solus linux is good too and i main Solus now bcs Gentoo is uyiqtfr6134tr836gtf673qg^$%@!E#Etrfyrtw 
 
 ## License
 
