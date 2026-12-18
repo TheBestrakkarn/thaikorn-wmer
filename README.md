@@ -30,7 +30,7 @@ Then run `make` followed by `doas make install` (installs to `/usr/local/bin/` b
 
 ## Things that are good to have
 
-* [alacritty](https://github.com/alacritty/alacritty)
+* [foot](https://github.com/alacritty/alacritty](https://gitlab.com/dnkl/foot)
 
 ## Known Issues
 
